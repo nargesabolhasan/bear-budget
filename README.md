@@ -36,17 +36,17 @@ Your transactions, tags, and budgets are stored in the browser (`localStorage`).
 
 ## Features
 
-| Area | What you get |
-| --- | --- |
-| **Transactions** | Add, edit, delete, search, and filter. Group by type or tag. Settle credit/debt. |
-| **Tags** | Custom categories with icon, color, and type (income, expense, save, credit, debt). |
-| **Budgets** | Monthly limits per tag, with remaining / spent / overflow. |
-| **Dashboard** | Income, outgoing, savings, remaining, plus carry-over from last month. |
-| **Calendar** | Gregorian or Jalali (Shamsi / Persian calendar). |
-| **Language** | English and Persian (Farsi) with RTL layout. |
-| **Theme** | Light and dark mode. |
-| **Print** | Printable monthly financial summary. |
-| **PWA** | Add to home screen and use like a mobile app. |
+| Area             | What you get                                                                        |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| **Transactions** | Add, edit, delete, search, and filter. Group by type or tag. Settle credit/debt.    |
+| **Tags**         | Custom categories with icon, color, and type (income, expense, save, credit, debt). |
+| **Budgets**      | Monthly limits per tag, with remaining / spent / overflow.                          |
+| **Dashboard**    | Income, outgoing, savings, remaining, plus carry-over from last month.              |
+| **Calendar**     | Gregorian or Jalali (Shamsi / Persian calendar).                                    |
+| **Language**     | English and Persian (Farsi) with RTL layout.                                        |
+| **Theme**        | Light and dark mode.                                                                |
+| **Print**        | Printable monthly financial summary.                                                |
+| **PWA**          | Add to home screen and use like a mobile app.                                       |
 
 ## Installation
 
@@ -101,14 +101,14 @@ Typical first-time flow:
 
 ### Available scripts
 
-| Command | Description |
-| --- | --- |
-| `yarn dev` | Start the Next.js dev server (Turbopack) |
-| `yarn build` | Create a production build |
-| `yarn start` | Run the production server (`yarn build` first) |
-| `yarn lint` | Run ESLint |
-| `yarn format` | Format files with Prettier |
-| `yarn format:check` | Check formatting without writing |
+| Command             | Description                                    |
+| ------------------- | ---------------------------------------------- |
+| `yarn dev`          | Start the Next.js dev server (Turbopack)       |
+| `yarn build`        | Create a production build                      |
+| `yarn start`        | Run the production server (`yarn build` first) |
+| `yarn lint`         | Run ESLint                                     |
+| `yarn format`       | Format files with Prettier                     |
+| `yarn format:check` | Check formatting without writing               |
 
 ### Production build
 
@@ -129,15 +129,15 @@ In a supporting browser (Chrome, Edge, Safari on iOS):
 
 ## Tech stack
 
-| Layer | Tools |
-| --- | --- |
-| Framework | [Next.js 15](https://nextjs.org/) (App Router) |
-| UI | [React 19](https://react.dev/), [MUI](https://mui.com/), [Tailwind CSS 4](https://tailwindcss.com/) |
-| State | [Zustand](https://github.com/pmndrs/zustand) (persisted in the browser) |
-| Forms | [React Hook Form](https://react-hook-form.com/) + [Yup](https://github.com/jquense/yup) |
-| i18n | [i18next](https://www.i18next.com/) (English & Persian) |
-| Dates | [react-multi-date-picker](https://github.com/shahabyazdi/react-multi-date-picker) (Gregorian & Jalali) |
-| Language | TypeScript |
+| Layer     | Tools                                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------------------ |
+| Framework | [Next.js 15](https://nextjs.org/) (App Router)                                                         |
+| UI        | [React 19](https://react.dev/), [MUI](https://mui.com/), [Tailwind CSS 4](https://tailwindcss.com/)    |
+| State     | [Zustand](https://github.com/pmndrs/zustand) (persisted in the browser)                                |
+| Forms     | [React Hook Form](https://react-hook-form.com/) + [Yup](https://github.com/jquense/yup)                |
+| i18n      | [i18next](https://www.i18next.com/) (English & Persian)                                                |
+| Dates     | [react-multi-date-picker](https://github.com/shahabyazdi/react-multi-date-picker) (Gregorian & Jalali) |
+| Language  | TypeScript                                                                                             |
 
 ## Project structure
 

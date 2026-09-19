@@ -11,8 +11,6 @@ type Props = {
 
   iconClassName?: string;
 
-  fontSize?: "large" | "small" | "inherit" | "medium";
-
   showIconColor?: boolean;
 };
 
@@ -20,7 +18,6 @@ const TagIcon = ({
   tag,
   size = "size-11.25",
   iconClassName,
-  fontSize = "large",
   showIconColor = true,
 }: Props) => {
   const Icon = iconList.get(tag?.icon || DEFAULT_ICON_ID)?.icon;
@@ -28,13 +25,6 @@ const TagIcon = ({
   if (!Icon) {
     return null;
   }
-
-  const iconSize = {
-    small: 18,
-    medium: 24,
-    large: 28,
-    inherit: "1em",
-  }[fontSize];
 
   return (
     <div
@@ -45,7 +35,7 @@ const TagIcon = ({
       )}
     >
       <Icon
-        size={iconSize}
+        size={28}
         variant="Linear"
         color="currentColor"
         className={iconClassName}
