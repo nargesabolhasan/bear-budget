@@ -89,7 +89,7 @@ const colors = [
   "bg-gray-300 text-dark",
   "bg-gray-400 text-dark",
 
-  "bg-black text-white",
+  "bg-black text-white border border-dark_surface",
   "bg-[#607d8b] text-white", // Blue gray
   "bg-neutral-600 text-white",
 

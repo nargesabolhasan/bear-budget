@@ -1,14 +1,18 @@
 "use client";
 
 import React from "react";
+import { twMerge } from "tailwind-merge";
+
 import { IconOption } from "@/types/global";
 import { PICKER_WRAPPER_CLASS } from "@/constant/className";
-import { twMerge } from "tailwind-merge";
 
 interface IconPickerProps {
   icons: IconOption[];
+
   onChange: (iconId: string | null) => void;
+
   value: string | null;
+
   className?: string;
 }
 
@@ -20,7 +24,9 @@ const IconPicker: React.FC<IconPickerProps> = ({
 }) => {
   const handleSelect = (e: React.MouseEvent<HTMLDivElement>) => {
     e.stopPropagation();
+
     const button = (e.target as HTMLElement).closest(".icon-picker-item");
+
     if (button) {
       const buttonId = button.getAttribute("data-icon-id");
 
@@ -31,25 +37,26 @@ const IconPicker: React.FC<IconPickerProps> = ({
   return (
     <div
       onClick={handleSelect}
-      className={twMerge(
-        "icon-wrapper",
-        PICKER_WRAPPER_CLASS,
-        className && className,
-      )}
+      className={twMerge("icon-wrapper", PICKER_WRAPPER_CLASS, className)}
     >
       {icons.map((item) => {
         const Icon = item.icon;
+        const isSelected = value === item.id;
+
         return (
           <div
             key={item.id}
+            data-icon-id={item.id}
             className={twMerge(
               "icon-picker-item bg-neutral border-placeholder_light hover:bg-placeholder_light flex items-center justify-center rounded-lg border p-2",
-              value === item.id && "border-dark! bg-placeholder_light",
+              isSelected && "border-dark! bg-placeholder_light",
             )}
-            data-icon-id={item.id}
-            color={value === item.id ? "primary" : "default"}
           >
-            <Icon />
+            <Icon
+              size={24}
+              variant={isSelected ? "Bold" : "Linear"}
+              color="currentColor"
+            />
           </div>
         );
       })}

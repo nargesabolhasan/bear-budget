@@ -1,4 +1,4 @@
-import { SvgIconComponent } from "@mui/icons-material";
+import type { Icon } from "iconsax-react";
 import React, { ElementType, ReactNode } from "react";
 
 export enum TransactionEnum {
@@ -11,7 +11,7 @@ export enum TransactionEnum {
 
 export type IconOption = {
   id: string;
-  icon: SvgIconComponent;
+  icon: Icon;
 };
 
 export type IconOptionMap = Map<string, IconOption>;
@@ -74,7 +74,7 @@ export type NavItemType = {
 
 export type DialogDataProps = {
   title: string;
-  icon?: SvgIconComponent;
+  icon?: Icon;
   showConfirmButton?: boolean;
   showCancelButton?: boolean;
   cancelButtonText?: string;
