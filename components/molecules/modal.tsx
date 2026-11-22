@@ -1,4 +1,4 @@
-import { Close } from "@mui/icons-material";
+import { CloseCircle } from "iconsax-react";
 import { Box, IconButton } from "@mui/material";
 import Modal from "@mui/material/Modal";
 import { ReactNode } from "react";
@@ -44,8 +44,13 @@ const IModal = ({
               border: "2px solid var(--color-primary)",
               borderRadius: "50%",
             }}
+            aria-label="Close modal"
           >
-            <Close />
+            <CloseCircle
+              size={22}
+              color="var(--color-primary)"
+              variant="Linear"
+            />
           </IconButton>
         )}
 

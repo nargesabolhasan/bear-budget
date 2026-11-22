@@ -89,11 +89,7 @@ const TagListDemo = () => {
                           <TagIcon tag={tag} />
                         </span>
                         <div className="hidden print:block!">
-                          <TagIcon
-                            size="size-[25px]"
-                            tag={tag}
-                            fontSize="small"
-                          />
+                          <TagIcon size="size-[25px]" tag={tag} />
                         </div>
                         <h3 className={"col-span-2"}>
                           {tag.name === "previousMonth"

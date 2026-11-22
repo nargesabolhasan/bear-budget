@@ -6,12 +6,10 @@ import { TagType } from "@/types/global";
 
 type Props = {
   tag: TagType | null;
-
   size?: string;
-
   iconClassName?: string;
-
   showIconColor?: boolean;
+  iconSize?: number;
 };
 
 const TagIcon = ({
@@ -19,6 +17,7 @@ const TagIcon = ({
   size = "size-11.25",
   iconClassName,
   showIconColor = true,
+  iconSize = 28,
 }: Props) => {
   const Icon = iconList.get(tag?.icon || DEFAULT_ICON_ID)?.icon;
 
@@ -35,7 +34,7 @@ const TagIcon = ({
       )}
     >
       <Icon
-        size={28}
+        size={iconSize}
         variant="Linear"
         color="currentColor"
         className={iconClassName}

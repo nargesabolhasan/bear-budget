@@ -1,6 +1,6 @@
 import React from "react";
 import ITextField from "@/components/atoms/textField";
-import SearchIcon from "@mui/icons-material/Search";
+import { SearchNormal1 } from "iconsax-react";
 import { InputAdornment } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
 import { twMerge } from "tailwind-merge";
@@ -35,14 +35,22 @@ const SearchBar = ({
                   ? {
                       endAdornment: (
                         <InputAdornment position="end">
-                          <SearchIcon />
+                          <SearchNormal1
+                            size={20}
+                            color="currentColor"
+                            variant="Outline"
+                          />
                         </InputAdornment>
                       ),
                     }
                   : {
                       startAdornment: (
                         <InputAdornment position="start">
-                          <SearchIcon />
+                          <SearchNormal1
+                            size={20}
+                            color="currentColor"
+                            variant="Outline"
+                          />
                         </InputAdornment>
                       ),
                     }),

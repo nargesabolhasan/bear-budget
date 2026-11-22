@@ -1,6 +1,6 @@
-import MoreHorizTwoToneIcon from "@mui/icons-material/MoreHorizTwoTone";
 import i18next from "i18next";
-import { Icon } from "iconsax-react";
+import { More } from "iconsax-react";
+import type { Icon } from "iconsax-react";
 import { twMerge } from "tailwind-merge";
 
 export type SummeryViewProps = {
@@ -22,8 +22,11 @@ const BlockView = ({ list, onClick }: SummeryViewProps) => {
         "border-placeholder_light2 mx-auto mt-3 flex w-fit flex-col rounded-2xl border border-r-0 border-dashed p-4"
       }
     >
-      <MoreHorizTwoToneIcon
-        className={"cursor-pointer self-end print:hidden"}
+      <More
+        size={24}
+        color="currentColor"
+        variant="Outline"
+        className="cursor-pointer self-end print:hidden"
         onClick={onClick}
       />
       <div>

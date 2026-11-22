@@ -2,9 +2,7 @@
 
 import React from "react";
 import { Render } from "@/utils/render";
-import TipsAndUpdatesIcon from "@mui/icons-material/TipsAndUpdates";
-import AssistantIcon from "@mui/icons-material/Assistant";
-import AutoFixHighIcon from "@mui/icons-material/AutoFixHigh";
+import { LampOn, MagicStar, Messages2 } from "iconsax-react";
 import Link from "next/link";
 import { useTagsStore } from "@/store/tags";
 import { useTransactionStore } from "@/store/transaction";
@@ -80,7 +78,7 @@ const NewItemCards = () => {
         "text-dark flex h-full flex-col items-center justify-center gap-3"
       }
     >
-      <AutoFixHighIcon /> {title}
+      <MagicStar size={24} variant="Bold" /> {title}
     </Link>
   );
 
@@ -105,7 +103,7 @@ const NewItemCards = () => {
           }
         >
           <span className={"text-dark mb-5 flex flex-row items-center gap-2"}>
-            <TipsAndUpdatesIcon />
+            <LampOn size={24} variant="Bold" />
             <h4 className={"grow"}> {i18next.t("home.recent")} :</h4>
             <Link
               href={transactionRoutes.translationList.href}
@@ -162,7 +160,7 @@ const NewItemCards = () => {
           }
         >
           <span className={"text-dark mb-5 flex flex-row items-center gap-2"}>
-            <AssistantIcon />
+            <Messages2 size={24} variant="Bold" />
             <h4 className={"grow"}>{i18next.t("home.recent")}</h4>
             <Link
               href={tagRoutes.tagList.href}

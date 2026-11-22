@@ -319,7 +319,7 @@ export const DEFAULT_ICON_ID = "193";
 export const DEFAULT_ICON_PREV_ID = "194";
 
 export const iconListGenerator = (): IconOptionMap => {
-  const list: IconOptionMap = new Map([]);
+  const list: IconOptionMap = new Map();
 
   icons.forEach((Icon, index) => {
     list.set(index.toString(), {

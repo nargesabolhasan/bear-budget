@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import KeyboardDoubleArrowDownTwoToneIcon from "@mui/icons-material/KeyboardDoubleArrowDownTwoTone";
+import { ArrowUp } from "iconsax-react";
 import { twMerge } from "tailwind-merge";
 
 const ScrollToTopButton = () => {
@@ -14,6 +14,7 @@ const ScrollToTopButton = () => {
 
     handleScroll();
     window.addEventListener("scroll", handleScroll);
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -22,7 +23,8 @@ const ScrollToTopButton = () => {
   };
 
   return (
-    <div
+    <button
+      type="button"
       onClick={scrollToTop}
       aria-label="scroll-to-top"
       className={twMerge(
@@ -30,8 +32,8 @@ const ScrollToTopButton = () => {
         !showButton && "pointer-events-none opacity-0",
       )}
     >
-      <KeyboardDoubleArrowDownTwoToneIcon className="text-olive_darb rotate-180" />
-    </div>
+      <ArrowUp size={24} color="var(--color-olive_darb)" variant="Bulk" />
+    </button>
   );
 };
 

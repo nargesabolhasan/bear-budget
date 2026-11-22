@@ -74,7 +74,7 @@ export type NavItemType = {
 
 export type DialogDataProps = {
   title: string;
-  icon?: Icon;
+  icon?: ReactNode;
   showConfirmButton?: boolean;
   showCancelButton?: boolean;
   cancelButtonText?: string;

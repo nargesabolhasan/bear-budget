@@ -1,30 +1,37 @@
 import { TransactionEnum } from "@/types/global";
-import AddCardTwoToneIcon from "@mui/icons-material/AddCardTwoTone";
-import SavingsTwoToneIcon from "@mui/icons-material/SavingsTwoTone";
-import { MoneyRecive, MoneySend, ShoppingCart } from "iconsax-react";
+import {
+  CardAdd,
+  MoneyTick,
+  HeartAdd,
+  MoneyRecive,
+  MoneySend,
+  ShoppingCart,
+} from "iconsax-react";
 import { twMerge } from "tailwind-merge";
-import ShoppingCartTwoToneIcon from "@mui/icons-material/ShoppingCartTwoTone";
-import VolunteerActivismTwoToneIcon from "@mui/icons-material/VolunteerActivismTwoTone";
 
 export const transactionTypeIcon = (type: TransactionEnum | string) => {
   switch (type) {
     case TransactionEnum.INCOME:
-      return (
-        <AddCardTwoToneIcon className={"text-primary"} fontSize={"large"} />
-      );
+      return <CardAdd size={38} color="var(--color-primary)" variant="Bulk" />;
+
     case TransactionEnum.EXPENSE:
       return (
-        <ShoppingCart size="38" color="var(--color-pink)" variant="Bulk" />
+        <ShoppingCart size={38} color="var(--color-pink)" variant="Bulk" />
       );
+
     case TransactionEnum.SAVE:
-      return (
-        <SavingsTwoToneIcon className={"text-purple"} fontSize={"large"} />
-      );
+      return <MoneyTick size={38} color="var(--color-purple)" variant="Bulk" />;
+
     case TransactionEnum.DEBT:
-      return <MoneyRecive size="32" color="var(--color-secondary)" />;
+      return (
+        <MoneyRecive size={32} color="var(--color-secondary)" variant="Bulk" />
+      );
 
     case TransactionEnum.CREDIT:
-      return <MoneySend size="32" color="var(--color-info)" />;
+      return <MoneySend size={32} color="var(--color-info)" variant="Bulk" />;
+
+    default:
+      return null;
   }
 };
 
@@ -34,16 +41,15 @@ export const transactionPreferenceIcon = (
 ) => {
   switch (type) {
     case TransactionEnum.SAVE:
-      return <SavingsTwoToneIcon className={twMerge(bg)} fontSize={"medium"} />;
+      return <MoneyTick className={twMerge(bg)} size={24} variant="Bulk" />;
+
     case TransactionEnum.DEBT:
-      return <AddCardTwoToneIcon className={twMerge(bg)} fontSize={"medium"} />;
+      return <CardAdd className={twMerge(bg)} size={24} variant="Bulk" />;
 
     case TransactionEnum.CREDIT:
-      return (
-        <VolunteerActivismTwoToneIcon
-          className={twMerge(bg)}
-          fontSize={"medium"}
-        />
-      );
+      return <HeartAdd className={twMerge(bg)} size={24} variant="Bulk" />;
+
+    default:
+      return null;
   }
 };

@@ -3,7 +3,7 @@ import { IconOption } from "@/types/global";
 import IButton from "@/components/atoms/button";
 import Image from "next/image";
 import i18next from "i18next";
-import AddCircleTwoToneIcon from "@mui/icons-material/AddCircleTwoTone";
+import { AddCircle } from "iconsax-react";
 
 type Props = {
   title?: string;
@@ -15,26 +15,24 @@ type Props = {
 const EmptyList = ({
   title = i18next.t("global.addNewItems"),
   hint = i18next.t("global.emptyHint"),
-  IconComponent = AddCircleTwoToneIcon,
+  IconComponent = AddCircle,
   onAddItem,
 }: Props) => {
   return (
-    <section
-      className={
-        "mt-[80px] flex flex-col items-center justify-center gap-4 print:mt-0"
-      }
-    >
+    <section className="mt-[80px] flex flex-col items-center justify-center gap-4 print:mt-0">
       <IButton
-        color={"secondary"}
-        className={"!text-brown"}
+        color="secondary"
+        className="!text-brown"
         onClick={() => {
           onAddItem?.();
         }}
       >
-        {IconComponent && <IconComponent />}
+        {IconComponent && <IconComponent variant="Bulk" />}
         <span>{title}</span>
       </IButton>
-      <h3 className={"text-brown_secondary text-center select-none"}>{hint}</h3>
+
+      <h3 className="text-brown_secondary text-center select-none">{hint}</h3>
+
       <Image
         src="/add.png"
         alt="icon"

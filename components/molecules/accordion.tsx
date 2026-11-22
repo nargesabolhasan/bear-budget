@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Accordion, AccordionDetails, AccordionSummary } from "@mui/material";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { ArrowDown2 } from "iconsax-react";
 import { AccordionItemsType, IconOption } from "@/types/global";
 
 export type AccordionProps = {
@@ -19,7 +19,7 @@ const IAccordion = ({
   className,
   summeryClassName,
   detailClassName,
-  ExpandMoreIconComponent = ExpandMoreIcon,
+  ExpandMoreIconComponent = ArrowDown2,
   showExpandIcon = true,
 }: AccordionProps) => {
   const [expanded, setExpanded] = useState<string | false>(false);
@@ -51,7 +51,9 @@ const IAccordion = ({
         >
           <AccordionSummary
             expandIcon={
-              showExpandIcon ? <ExpandMoreIconComponent /> : undefined
+              showExpandIcon ? (
+                <ExpandMoreIconComponent size={20} variant="Linear" />
+              ) : undefined
             }
             aria-controls={item.ariaControl}
             id={item.panelHeaderId}

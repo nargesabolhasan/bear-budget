@@ -1,5 +1,5 @@
 import { SummeryViewProps } from "@/components/core-components/home/financial-summery/blockView";
-import MoreHorizTwoToneIcon from "@mui/icons-material/MoreHorizTwoTone";
+import { More } from "iconsax-react";
 import i18next from "i18next";
 import { twMerge } from "tailwind-merge";
 
@@ -10,8 +10,11 @@ const InlineView = ({ list, onClick }: SummeryViewProps) => {
         "border-placeholder_light2 mx-auto flex w-full flex-col rounded-2xl border border-dashed p-5"
       }
     >
-      <MoreHorizTwoToneIcon
-        className={"cursor-pointer self-end print:hidden"}
+      <More
+        size={24}
+        color="currentColor"
+        variant="Outline"
+        className="cursor-pointer self-end print:hidden"
         onClick={onClick}
       />
       <div>

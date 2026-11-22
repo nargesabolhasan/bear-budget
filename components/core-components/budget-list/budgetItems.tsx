@@ -2,10 +2,8 @@ import ILinearProgress from "@/components/atoms/linearProgress";
 import TransactionBalance from "@/components/core-components/budget-list/transactionBalance";
 import ContextMenu from "@/components/molecules/contextMenu";
 import { TagType } from "@/types/global";
-import MoreHorizTwoToneIcon from "@mui/icons-material/MoreHorizTwoTone";
+import { Edit2, Trash, More } from "iconsax-react";
 import i18next from "i18next";
-import { Edit2, Trash } from "iconsax-react";
-import { twMerge } from "tailwind-merge";
 import TagIcon from "../create-tag/tagIcon";
 
 type Props = {
@@ -66,14 +64,19 @@ const BudgetItems = ({
         "border-placeholder flex flex-col border-b border-dashed px-3 py-4"
       }
     >
-      <div className={"flex w-full justify-end print:hidden"}>
+      <div className="flex w-full justify-end print:hidden">
         <ContextMenu menuItems={menuItems} resetAfterSelect>
-          <MoreHorizTwoToneIcon className={"cursor-pointer"} />
+          <More
+            size={24}
+            className="cursor-pointer"
+            color="currentColor"
+            variant="Outline"
+          />
         </ContextMenu>
       </div>
       <section className={"mb-8 grid grid-cols-3 items-center gap-2 md:gap-4"}>
         <span>
-          <TagIcon fontSize="medium" tag={tag} />
+          <TagIcon tag={tag} />
           {tag?.name}
         </span>
         <div className={"col-span-2 w-full grow"}>

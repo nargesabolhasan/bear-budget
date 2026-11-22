@@ -10,7 +10,7 @@ import BudgetItems from "@/components/core-components/budget-list/budgetItems";
 import ScrollDatePicker from "@/components/atoms/scrollDatePicker";
 import { useForm } from "react-hook-form";
 import { Render } from "@/utils/render";
-import EventNoteTwoToneIcon from "@mui/icons-material/EventNoteTwoTone";
+import { Calendar2 } from "iconsax-react";
 import { openDialog } from "@/components/molecules/dialogContainer";
 import { toast } from "sonner";
 import PrinterViewTitle from "@/components/core-components/printer-demo/printerViewTitle";
@@ -127,13 +127,12 @@ const BudgetList = () => {
         <IButton
           size="small"
           variant="outlined"
-          className="!mt-4 flex w-full flex-row items-center justify-center gap-1 sm:w-fit"
+          className="mt-4! flex w-full flex-row items-center justify-center gap-1 sm:w-fit"
           onClick={handleOpen}
         >
           {i18next.t("transactionList.selectMonth")}
-          <EventNoteTwoToneIcon color="primary" />
+          <Calendar2 size={20} color="currentColor" variant="Bold" />
         </IButton>
-
         <HelperButtons
           disableDelete={filteredTransactions.size === 0}
           disablePrint={filteredTransactions.size === 0}

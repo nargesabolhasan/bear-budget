@@ -7,7 +7,7 @@ import Link from "next/link";
 import { tagRoutes } from "@/routes/routes";
 import IAccordion from "@/components/molecules/accordion";
 import { TagsListType } from "@/store/tags/type";
-import AddCircleTwoToneIcon from "@mui/icons-material/AddCircleTwoTone";
+import { AddCircle } from "iconsax-react";
 import i18next from "i18next";
 
 type Props<
@@ -82,7 +82,11 @@ const TagAccordion = <
               href={tagRoutes.createTag.href}
               className="text-placeholder mx-auto mt-4 flex w-fit cursor-pointer flex-row items-center justify-center gap-1 text-xs md:text-sm"
             >
-              <AddCircleTwoToneIcon className="text-primary" fontSize="small" />
+              <AddCircle
+                size={18}
+                color="var(--color-primary)"
+                variant="Bold"
+              />
               {i18next.t("global.add")}
             </Link>
           </div>

@@ -7,9 +7,8 @@ import { TagsListType } from "@/store/tags/type";
 import { useTransactionStore } from "@/store/transaction";
 import { TransactionType } from "@/types/global";
 import { convertToCurrency } from "@/utils/utils";
-import MoreHorizTwoToneIcon from "@mui/icons-material/MoreHorizTwoTone";
 import i18next from "i18next";
-import { Edit2, Trash } from "iconsax-react";
+import { Edit2, Trash, More } from "iconsax-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
@@ -91,7 +90,12 @@ const ActionButtons = ({
 
   return (
     <ContextMenu menuItems={menuItems} resetAfterSelect>
-      <MoreHorizTwoToneIcon className={"cursor-pointer"} />
+      <More
+        size={24}
+        color="currentColor"
+        variant="Outline"
+        className="cursor-pointer"
+      />
     </ContextMenu>
   );
 };

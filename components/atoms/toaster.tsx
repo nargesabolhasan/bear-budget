@@ -1,7 +1,7 @@
 "use client";
 
 import { Toaster } from "sonner";
-import ErrorTwoToneIcon from "@mui/icons-material/ErrorTwoTone";
+import { InfoCircle } from "iconsax-react";
 
 export default function GlobalToaster() {
   return (
@@ -18,7 +18,7 @@ export default function GlobalToaster() {
         },
       }}
       icons={{
-        error: <ErrorTwoToneIcon color={"error"} />,
+        error: <InfoCircle size={20} color="currentColor" variant="Bold" />,
       }}
     />
   );

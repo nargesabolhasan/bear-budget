@@ -1,11 +1,12 @@
 "use client";
+
 import React, { Fragment } from "react";
 import IButton from "@/components/atoms/button";
 import ContextMenu, {
   ContextMenuProps,
 } from "@/components/molecules/contextMenu";
 import { Render } from "@/utils/render";
-import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
+import { ArrowDown2 } from "iconsax-react";
 import { TransactionEnum } from "@/types/global";
 import i18n from "i18next";
 
@@ -49,8 +50,8 @@ const FilterButtons = ({
       role="tab"
       onClick={() => onChange(item.id)}
       variant={isActive ? "contained" : "text"}
-      size={"small"}
-      className={"!h-[40px]"}
+      size="small"
+      className="!h-[40px]"
     >
       {(showContextMenu &&
         i18n.t(
@@ -59,7 +60,8 @@ const FilterButtons = ({
             : `transactionList.${item.title}`,
         )) ||
         i18n.t(`transactionList.${item.title}`)}
-      {showContextMenu && <ArrowDropDownIcon />}
+
+      {showContextMenu && <ArrowDown2 size={16} variant="Linear" />}
     </IButton>
   );
 
@@ -75,13 +77,10 @@ const FilterButtons = ({
   };
 
   return (
-    <nav
-      className={
-        "text-dark border-primary bg-primary_light my-5 flex w-full flex-row items-center justify-between gap-2 rounded-full border sm:gap-3 print:hidden"
-      }
-    >
+    <nav className="text-dark border-primary bg-primary_light my-5 flex w-full flex-row items-center justify-between gap-2 rounded-full border sm:gap-3 print:hidden">
       {navItems.map((item, index) => {
         const isActive = activeId === item.id;
+
         return (
           <Fragment key={`nav-items-${index}-${item.id}`}>
             <Render

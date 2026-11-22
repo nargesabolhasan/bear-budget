@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import IButton from "@/components/atoms/button";
-import AddCircleTwoToneIcon from "@mui/icons-material/AddCircleTwoTone";
+import { AddCircle } from "iconsax-react";
 import i18next from "i18next";
 
 const CreateTagButton = ({ handleAddMore }: { handleAddMore: () => void }) => {
@@ -13,7 +13,7 @@ const CreateTagButton = ({ handleAddMore }: { handleAddMore: () => void }) => {
       onClick={handleAddMore}
     >
       <span>{i18next.t("helperButtons.create")}</span>
-      <AddCircleTwoToneIcon color={"primary"} />
+      <AddCircle size={20} color="currentColor" variant="Bold" />
     </IButton>
   );
 };

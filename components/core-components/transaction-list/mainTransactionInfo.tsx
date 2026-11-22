@@ -11,7 +11,7 @@ import { useTransactionStore } from "@/store/transaction";
 import { TransactionEnum, TransactionType } from "@/types/global";
 import { convertToCurrency } from "@/utils/utils";
 import { yupResolver } from "@hookform/resolvers/yup";
-import BeenhereIcon from "@mui/icons-material/Beenhere";
+import { Like1 } from "iconsax-react";
 import i18next from "i18next";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -142,9 +142,11 @@ const MainTransactionInfo = ({
             className={"border-primary rounded-lg border-4 border-double p-1"}
           >
             <p className={"text-olive text-sm"}>
-              <BeenhereIcon
-                className={"text-primary mr-1"}
-                fontSize={"small"}
+              <Like1
+                size={16}
+                color="var(--color-primary)"
+                variant="Bold"
+                className="mr-1"
               />
               {i18next.t("transactionList.settledOn")}
               {formatDate(transaction?.settled?.date as string)}
@@ -166,7 +168,7 @@ const MainTransactionInfo = ({
               "text-placeholder text-md border-placeholder border-b pb-2 text-center"
             }
           >
-            <BeenhereIcon className={"text-primary mr-2"} />
+            <Like1 size={20} color="var(--color-primary)" variant="Bold" />{" "}
             {convertToCurrency(transaction.amount)} ${" "}
             {i18next.t("transactionList.settledHint")}
           </p>

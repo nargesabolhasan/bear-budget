@@ -12,7 +12,7 @@ import {
   Toolbar,
   Typography,
 } from "@mui/material";
-import MenuIcon from "@mui/icons-material/Menu";
+import { Menu } from "iconsax-react";
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 import { NavItemType } from "@/types/global";
@@ -37,6 +37,7 @@ const IHeader = ({ title = "Bear Budget" }: HeaderProps) => {
   const DrawerNavItem = ({ item }: { item: NavItemType }) => {
     const isActive = pathname === item.href;
     const Icon = item?.icon;
+
     return (
       <MenuItem
         component={NextLink}
@@ -52,7 +53,7 @@ const IHeader = ({ title = "Bear Budget" }: HeaderProps) => {
             size="25"
             color="var(--color-brown)"
             variant="Outline"
-            className={"mx-1"}
+            className="mx-1"
           />
         )}
         {t(item.labelKey)}
@@ -60,12 +61,11 @@ const IHeader = ({ title = "Bear Budget" }: HeaderProps) => {
     );
   };
 
-  // -----------------------------
   // Desktop Nav Item
-  // -----------------------------
   const DesktopNavItem = ({ item }: { item: NavItemType }) => {
     const isActive = pathname === item.href;
     const Icon = item?.icon;
+
     return (
       <NextLink
         href={item.href}
@@ -80,7 +80,7 @@ const IHeader = ({ title = "Bear Budget" }: HeaderProps) => {
             size="25"
             color="var(--color-brown)"
             variant="Outline"
-            className={"mx-1"}
+            className="mx-1"
           />
         )}
         {t(item.labelKey)}
@@ -137,11 +137,11 @@ const IHeader = ({ title = "Bear Budget" }: HeaderProps) => {
               onClick={toggleDrawer(true)}
               className="shadow-brown p-2 shadow"
             >
-              <MenuIcon className="text-brown" />
+              <Menu size={24} color="var(--color-brown)" variant="Linear" />
             </IconButton>
 
             <Drawer
-              anchor={"right"}
+              anchor="right"
               open={drawerOpen}
               onClose={toggleDrawer(false)}
             >

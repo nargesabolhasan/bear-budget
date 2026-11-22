@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { ArrowLeft } from "iconsax-react";
 import { useRouter } from "next/navigation";
 import { IconButton } from "@mui/material";
 
@@ -8,7 +8,7 @@ const BackButton = () => {
   const router = useRouter();
   return (
     <IconButton onClick={router.back}>
-      <ArrowBackIcon />
+      <ArrowLeft size={24} color="currentColor" variant="Outline" />
     </IconButton>
   );
 };

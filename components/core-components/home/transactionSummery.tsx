@@ -13,7 +13,7 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
-import AddCircleTwoToneIcon from "@mui/icons-material/AddCircleTwoTone";
+import { AddCircle } from "iconsax-react";
 import { transactionRoutes } from "@/routes/routes";
 import Link from "next/link";
 import useCalendarUtils from "@/hooks/useCalendarUtils";
@@ -136,7 +136,12 @@ const TransactionSummery = () => {
                     <TableRow>
                       <TableCell align="inherit">
                         <Link href={transactionRoutes.addTranslation.href}>
-                          <AddCircleTwoToneIcon className={"mx-1"} />
+                          <AddCircle
+                            size={20}
+                            color="currentColor"
+                            variant="Bold"
+                            className="mx-1"
+                          />
                           {i18n.t("global.add")}
                         </Link>
                       </TableCell>

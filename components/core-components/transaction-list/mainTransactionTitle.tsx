@@ -1,13 +1,11 @@
-import React from "react";
-import { convertToCurrency } from "@/utils/utils";
-import { twMerge } from "tailwind-merge";
-import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
-import { TagType } from "@/types/global";
-import { iconList } from "@/constant/icons";
-import { groupedStyles } from "@/utils/transactionGroupedStyles";
-import { Render } from "@/utils/render";
 import useCalendarUtils from "@/hooks/useCalendarUtils";
 import i18n from "@/i18n/config";
+import { TagType } from "@/types/global";
+import { Render } from "@/utils/render";
+import { groupedStyles } from "@/utils/transactionGroupedStyles";
+import { convertToCurrency } from "@/utils/utils";
+import { DollarCircle } from "iconsax-react";
+import { twMerge } from "tailwind-merge";
 import TagIcon from "../create-tag/tagIcon";
 
 type Props = {
@@ -62,7 +60,7 @@ const MainTransactionTitle = ({
         </div>
         <span className={"flex flex-row items-center"}>
           <h4>
-            <AttachMoneyIcon />
+            <DollarCircle size={20} color="currentColor" variant="Bold" />
           </h4>
           <Render
             when={!amountBeforeSettled}

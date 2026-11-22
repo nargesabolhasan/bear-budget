@@ -1,6 +1,6 @@
 import React from "react";
 import IButton from "@/components/atoms/button";
-import PrintTwoToneIcon from "@mui/icons-material/PrintTwoTone";
+import { Printer } from "iconsax-react";
 
 const PrintComponent = ({
   disablePrint = false,
@@ -10,14 +10,15 @@ const PrintComponent = ({
   const handlePrint = () => {
     window.print();
   };
+
   return (
     <IButton
       size="small"
-      variant={"outlined"}
+      variant="outlined"
       onClick={handlePrint}
       disabled={disablePrint}
     >
-      <PrintTwoToneIcon color={"primary"} />
+      <Printer size={24} color="var(--color-primary)" variant="Bulk" />
     </IButton>
   );
 };

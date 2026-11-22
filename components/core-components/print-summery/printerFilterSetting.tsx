@@ -4,7 +4,7 @@ import ICheckbox from "@/components/atoms/checkbox";
 import i18next from "i18next";
 import React from "react";
 import IButton from "@/components/atoms/button";
-import PrintTwoToneIcon from "@mui/icons-material/PrintTwoTone";
+import { Printer } from "iconsax-react";
 
 export type FormDataFiltering = {
   [EnumPrinterInputs.TRANSACTION]: boolean;
@@ -77,13 +77,13 @@ const PrinterFilterSetting = ({ control }: Props) => {
           ))}
         </div>
         <IButton
-          type={"submit"}
-          size={"small"}
-          className={"w-full self-center"}
-          color={"primary"}
-          variant={"outlined"}
+          type="submit"
+          size="small"
+          className="w-full self-center"
+          color="primary"
+          variant="outlined"
         >
-          <PrintTwoToneIcon fontSize={"large"} color={"primary"} />
+          <Printer size={28} color="var(--color-primary)" variant="Bold" />
         </IButton>
       </form>
     </section>

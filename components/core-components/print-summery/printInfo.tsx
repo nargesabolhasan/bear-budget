@@ -9,7 +9,7 @@ import BudgetInfoList from "@/components/core-components/print-summery/budgetInf
 import { settingRoute } from "@/routes/routes";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { ArrowLeft } from "iconsax-react";
 import PrinterFilterSetting, {
   FormDataFiltering,
 } from "@/components/core-components/print-summery/printerFilterSetting";
@@ -44,8 +44,13 @@ const PrintInfo = ({ selectedDate }: PrintInfoProps) => {
         }
         dir={"ltr"}
       >
-        <Link href={settingRoute.href} className={"text-start"}>
-          <ArrowBackIcon className="print:hidden" />
+        <Link href={settingRoute.href} className="text-start">
+          <ArrowLeft
+            size={24}
+            color="currentColor"
+            variant="Outline"
+            className="print:hidden"
+          />
         </Link>
         <span className={"col-span-4 text-center"}>
           {t("setting.printDemo")}: {calenderMonthList[selectedDate.month - 1]}{" "}

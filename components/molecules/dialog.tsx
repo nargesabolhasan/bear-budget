@@ -10,7 +10,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import Slide from "@mui/material/Slide";
 import { TransitionProps } from "@mui/material/transitions";
 import { closeDialog } from "@/components/molecules/dialogContainer";
-import ErrorIcon from "@mui/icons-material/Error";
+import { Danger } from "iconsax-react";
 import IButton from "@/components/atoms/button";
 import i18next from "i18next";
 
@@ -29,6 +29,7 @@ const IDialog = ({
   ...props
 }: DialogDataProps) => {
   const nextButtonRef = useRef<HTMLButtonElement>(null);
+
   React.useEffect(() => {
     nextButtonRef.current?.focus();
   }, []);
@@ -53,37 +54,32 @@ const IDialog = ({
       onClose={handleClose}
       aria-describedby="alert-dialog-slide-description"
     >
-      <DialogTitle
-        className={"flex flex-row items-center justify-center gap-2"}
-      >
-        <>{props.icon || <ErrorIcon color={"primary"} />}</>
-        <span className={"text-primary font-bold"}>{props.title}</span>
+      <DialogTitle className="flex flex-row items-center justify-center gap-2">
+        {props.icon || <Danger size={24} color="currentColor" variant="Bold" />}
+        <span className="text-primary font-bold">{props.title}</span>
       </DialogTitle>
+
       <DialogContent>
         <DialogContentText
           id="alert-dialog-slide-description"
-          className={"text-center"}
+          className="text-center"
         >
           {props.hint}
         </DialogContentText>
       </DialogContent>
-      <DialogActions
-        className={"flex flex-row !items-center !justify-center gap-2"}
-      >
+
+      <DialogActions className="flex flex-row !items-center !justify-center gap-2">
         {showCancelButton && (
-          <IButton
-            onClick={handleClose}
-            ref={nextButtonRef}
-            variant={"outlined"}
-          >
+          <IButton onClick={handleClose} ref={nextButtonRef} variant="outlined">
             {props.cancelButtonText || i18next.t("dialog.cancel")}
           </IButton>
         )}
+
         {showConfirmButton && (
           <IButton
             onClick={handleOpen}
             variant="contained"
-            className={"!text-dark !mr-0"}
+            className="!text-dark !mr-0"
           >
             {props.confirmButtonText || i18next.t("dialog.confirm")}
           </IButton>
@@ -92,4 +88,5 @@ const IDialog = ({
     </Dialog>
   );
 };
+
 export default IDialog;
