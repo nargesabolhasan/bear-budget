@@ -12,7 +12,7 @@ export default function Error({
   return (
     <div className="mx-auto flex h-full w-full max-w-3xl flex-col items-center justify-center">
       <Image
-        priority
+        preload
         unoptimized
         src="/empty.png"
         alt="error"

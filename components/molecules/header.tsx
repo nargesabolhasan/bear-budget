@@ -121,7 +121,7 @@ const IHeader = ({ title = "Bear Budget" }: HeaderProps) => {
               alt="icon"
               width={50}
               height={50}
-              priority
+              preload
               unoptimized
             />
             {title}

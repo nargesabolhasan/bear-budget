@@ -5,7 +5,7 @@ const Loading = () => {
   return (
     <div className={"mt-20 flex h-full flex-col items-center justify-center"}>
       <Image
-        priority
+        preload
         unoptimized
         src="/loading.png"
         alt="loading"
