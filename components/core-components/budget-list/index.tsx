@@ -115,6 +115,26 @@ const BudgetList = () => {
     });
   };
 
+  const renderBudgetItems = (items: typeof paginated) =>
+    items.map(([tagId, { totalAmount: spent }]) => {
+      const budget = budgets?.[isoDate.month]?.[tagId];
+      const budgetAmount = parseInt(budget?.amount);
+      return (
+        <Fragment key={tagId}>
+          {!!budgetAmount && (
+            <BudgetItems
+              handleDelete={handleDelete}
+              handleEdit={handleEdit}
+              tag={tags?.[tagId]}
+              tagId={tagId}
+              budgetAmount={budgetAmount}
+              spent={spent}
+            />
+          )}
+        </Fragment>
+      );
+    });
+
   return (
     <div className="mx-auto flex w-fit flex-col items-center justify-center">
       {/* Header */}
@@ -157,25 +177,9 @@ const BudgetList = () => {
           <div className="bg-placeholder w-full animate-pulse rounded-md" />
         }
       >
-        <ul className={"w-full"}>
-          {paginated?.map(([tagId, { totalAmount: spent }]) => {
-            const budget = budgets?.[isoDate.month]?.[tagId];
-            const budgetAmount = parseInt(budget?.amount);
-            return (
-              <Fragment key={tagId}>
-                {!!budgetAmount && (
-                  <BudgetItems
-                    handleDelete={handleDelete}
-                    handleEdit={handleEdit}
-                    tag={tags?.[tagId]}
-                    tagId={tagId}
-                    budgetAmount={budgetAmount}
-                    spent={spent}
-                  />
-                )}
-              </Fragment>
-            );
-          })}
+        <ul className="w-full print:hidden">{renderBudgetItems(paginated)}</ul>
+        <ul className="hidden w-full print:block">
+          {renderBudgetItems([...filteredTransactions])}
         </ul>
         <IPagination
           count={pageCount}

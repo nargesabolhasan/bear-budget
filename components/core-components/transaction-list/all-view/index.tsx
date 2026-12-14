@@ -40,21 +40,33 @@ const AllTransactions = ({
         <SearchBar onSearch={onSearch} className={"mb-3"} />
       )}
       <Render when={!notFound} fallback={<NotFoundItem />}>
-        <TransactionItems
-          tags={tags}
-          transactionList={paginated}
-          showTransactionHeader={false}
-          showTransactionIndicator
-        />
+        <>
+          <div className="w-full print:hidden">
+            <TransactionItems
+              tags={tags}
+              transactionList={paginated}
+              showTransactionHeader={false}
+              showTransactionIndicator
+            />
+            <IPagination
+              count={pageCount}
+              page={page}
+              onChange={(event: React.ChangeEvent<unknown>, pageN: number) =>
+                setPage(pageN)
+              }
+              showPagination={showPagination}
+            />
+          </div>
+          <div className="hidden w-full print:block">
+            <TransactionItems
+              tags={tags}
+              transactionList={searchResult}
+              showTransactionHeader={false}
+              showTransactionIndicator
+            />
+          </div>
+        </>
       </Render>
-      <IPagination
-        count={pageCount}
-        page={page}
-        onChange={(event: React.ChangeEvent<unknown>, pageN: number) =>
-          setPage(pageN)
-        }
-        showPagination={showPagination}
-      />
     </div>
   );
 };

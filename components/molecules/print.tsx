@@ -12,6 +12,7 @@ const PrintComponent = ({
   };
   return (
     <IButton
+      type="button"
       size="small"
       variant={"outlined"}
       onClick={handlePrint}

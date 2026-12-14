@@ -124,6 +124,25 @@ html[dir="ltr"] {
     margin: 12mm;
   }
 
+  html,
+  body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  body {
+    display: block !important;
+  }
+
+  main {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    flex: none !important;
+    padding: 0 !important;
+  }
+
   /* Proper block wrapper to prevent slicing */
   .list-item-block {
     display: block;
