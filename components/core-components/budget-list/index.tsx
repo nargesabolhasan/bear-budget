@@ -136,7 +136,10 @@ const BudgetList = () => {
     });
 
   return (
-    <div className="mx-auto flex w-fit flex-col items-center justify-center">
+    <div
+      data-pdf-content
+      className="mx-auto flex w-fit flex-col items-center justify-center"
+    >
       {/* Header */}
       <PrinterViewTitle
         title={

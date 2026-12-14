@@ -39,6 +39,7 @@ const TagList = () => {
 
   return (
     <div
+      data-pdf-content
       className={"mx-auto mb-20 flex w-full flex-col gap-3 p-1 md:w-1/2 md:p-4"}
     >
       <Render

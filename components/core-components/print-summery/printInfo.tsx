@@ -34,6 +34,7 @@ const PrintInfo = ({ selectedDate }: PrintInfoProps) => {
 
   return (
     <div
+      data-pdf-content
       className={
         "transaction mx-auto my-3 flex flex-col items-center justify-center gap-2 transition-opacity delay-100 duration-200 md:w-2/3"
       }
