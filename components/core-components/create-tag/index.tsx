@@ -120,7 +120,7 @@ const CreateTagForm = ({
           control={control}
           name={FormTagEnum.ICON}
           render={({ field }) => (
-            <div className="mb-3">
+            <div className="mb-3 w-full">
               <IconPicker
                 icons={Array.from(iconList.values()).slice(iconCount)}
                 value={field.value}
@@ -157,7 +157,7 @@ const CreateTagForm = ({
           control={control}
           name={FormTagEnum.COLOR}
           render={({ field }) => (
-            <div className="mb-3">
+            <div className="mb-3 w-full">
               <ColorPicker
                 colorList={colorList.slice(colorCount)}
                 value={field.value}

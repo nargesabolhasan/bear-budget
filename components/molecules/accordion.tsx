@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { Accordion, AccordionDetails, AccordionSummary } from "@mui/material";
+import { Accordion } from "@heroui/react";
 import { ArrowDown2 } from "iconsax-react";
+import { twMerge } from "tailwind-merge";
+
 import { AccordionItemsType, IconOption } from "@/types/global";
 
 export type AccordionProps = {
@@ -22,86 +24,78 @@ const IAccordion = ({
   ExpandMoreIconComponent = ArrowDown2,
   showExpandIcon = true,
 }: AccordionProps) => {
-  const [expanded, setExpanded] = useState<string | false>(false);
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
 
-  const handleChange =
-    (panel: string, onExpandPanel?: AccordionItemsType["onExpandPanel"]) =>
-    (event: React.SyntheticEvent, isExpanded: boolean) => {
-      setExpanded(isExpanded ? panel : false);
-      onExpandPanel?.(event, isExpanded, panel);
-    };
+  const handleExpandChange = (
+    panel: string,
+    isExpanded: boolean,
+    onExpandPanel?: AccordionItemsType["onExpandPanel"],
+  ) => {
+    setExpanded(isExpanded ? new Set([panel]) : new Set());
+
+    onExpandPanel?.(null as unknown as React.SyntheticEvent, isExpanded, panel);
+  };
 
   return (
-    <>
-      {items.map((item) => (
-        <Accordion
-          key={`I-Accordion-item-${item.id}`}
-          expanded={expanded === item.panel}
-          onChange={handleChange(item.panel, item.onExpandPanel)}
-          className={className}
-          disableGutters
-          sx={{
-            position: "relative",
-            boxShadow: "none",
-            borderRadius: "20px",
-            "&:before": {
-              display: "none",
-            },
-          }}
-        >
-          <AccordionSummary
-            expandIcon={
-              showExpandIcon ? (
-                <ExpandMoreIconComponent size={20} variant="Linear" />
-              ) : undefined
+    <Accordion
+      className="border-placeholder_dark w-full rounded-3xl border"
+      // hideSeparator
+    >
+      {items.map((item) => {
+        const isExpanded = expanded.has(item.panel);
+
+        return (
+          <Accordion.Item
+            key={`I-Accordion-item-${item.id}`}
+            id={item.panel}
+            isExpanded={isExpanded}
+            onExpandedChange={(nextExpanded) =>
+              handleExpandChange(item.panel, nextExpanded, item.onExpandPanel)
             }
-            aria-controls={item.ariaControl}
-            id={item.panelHeaderId}
-            className={summeryClassName}
-            sx={{
-              p: 0,
-              minHeight: "unset",
-
-              "&.Mui-expanded": {
-                minHeight: "unset",
-              },
-
-              "& .MuiAccordionSummary-content": {
-                margin: 0,
-              },
-
-              "& .MuiAccordionSummary-content.Mui-expanded": {
-                margin: 0,
-              },
-
-              "& .MuiAccordionSummary-expandIconWrapper": {
-                position: "absolute",
-                right: 16,
-                top: "3px",
-                transform: "translateY(-3px)",
-                transition: "transform 200ms ease",
-              },
-
-              "& .MuiAccordionSummary-expandIconWrapper.Mui-expanded": {
-                transform: "translateY(-3px) rotate(180deg)",
-              },
-            }}
+            className={twMerge(
+              "relative rounded-[20px] shadow-none",
+              className,
+            )}
           >
-            {item.summary}
-          </AccordionSummary>
+            <Accordion.Heading>
+              <Accordion.Trigger
+                aria-controls={item.ariaControl}
+                id={item.panelHeaderId}
+                className={twMerge(
+                  "flex min-h-0 w-full items-center justify-between p-0",
+                  summeryClassName,
+                )}
+              >
+                {item.summary}
 
-          <AccordionDetails
-            className={detailClassName}
-            sx={{
-              p: 0,
-              justifyContent: "center",
-            }}
-          >
-            {item.detail}
-          </AccordionDetails>
-        </Accordion>
-      ))}
-    </>
+                {showExpandIcon && (
+                  <Accordion.Indicator
+                    className={twMerge(
+                      "absolute top-0.75 right-4 transition-transform duration-200 ease-in-out",
+                      isExpanded ? "rotate-180" : "rotate-0",
+                    )}
+                  >
+                    <ExpandMoreIconComponent
+                      size={40}
+                      variant="Bold"
+                      color="currentColor"
+                    />
+                  </Accordion.Indicator>
+                )}
+              </Accordion.Trigger>
+            </Accordion.Heading>
+
+            <Accordion.Panel>
+              <Accordion.Body
+                className={twMerge("flex justify-center p-0", detailClassName)}
+              >
+                {item.detail}
+              </Accordion.Body>
+            </Accordion.Panel>
+          </Accordion.Item>
+        );
+      })}
+    </Accordion>
   );
 };
 
