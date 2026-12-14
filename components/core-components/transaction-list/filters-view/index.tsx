@@ -67,29 +67,46 @@ const FilterView = ({ transactions, transactionType, tags }: Props) => {
         }
       >
         <>
+          <div className="w-full print:hidden">
+            <div
+              className={twMerge(
+                "w-full rounded-b-xl p-1",
+                groupedStyles(transactionType),
+              )}
+            >
+              <TransactionItems
+                tags={tags}
+                transactionList={paginated}
+                showPrimaryBG={false}
+                showTransactionHeader={false}
+                showTagIcon
+                showDivider
+              />
+            </div>
+            <IPagination
+              count={pageCount}
+              page={page}
+              onChange={(event: React.ChangeEvent<unknown>, pageN: number) =>
+                setPage(pageN)
+              }
+              showPagination={showPagination}
+            />
+          </div>
           <div
             className={twMerge(
-              "w-full rounded-b-xl p-1",
+              "hidden w-full rounded-b-xl p-1 print:block",
               groupedStyles(transactionType),
             )}
           >
             <TransactionItems
               tags={tags}
-              transactionList={paginated}
+              transactionList={transactions.transactions}
               showPrimaryBG={false}
               showTransactionHeader={false}
               showTagIcon
               showDivider
             />
           </div>
-          <IPagination
-            count={pageCount}
-            page={page}
-            onChange={(event: React.ChangeEvent<unknown>, pageN: number) =>
-              setPage(pageN)
-            }
-            showPagination={showPagination}
-          />
         </>
       </Render>
     </div>

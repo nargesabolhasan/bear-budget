@@ -39,7 +39,8 @@ const PrinterFilterSetting = ({ control }: Props) => {
     },
   ];
 
-  const submitForm = () => {
+  const submitForm = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     window.print();
   };
 
