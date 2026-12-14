@@ -3,8 +3,7 @@ import { EnumPrinterInputs } from "@/components/core-components/print-summery/ty
 import ICheckbox from "@/components/atoms/checkbox";
 import i18next from "i18next";
 import React from "react";
-import IButton from "@/components/atoms/button";
-import PrintTwoToneIcon from "@mui/icons-material/PrintTwoTone";
+import PrintComponent from "@/components/molecules/print";
 
 export type FormDataFiltering = {
   [EnumPrinterInputs.TRANSACTION]: boolean;
@@ -39,22 +38,16 @@ const PrinterFilterSetting = ({ control }: Props) => {
     },
   ];
 
-  const submitForm = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    window.print();
-  };
-
   return (
     <section
       className={
         "bg-primary_light my-3 w-full rounded-4xl p-6 md:w-fit print:hidden"
       }
     >
-      <form
+      <div
         className={
           "text-dark mx-auto flex w-fit flex-col items-center justify-center gap-5"
         }
-        onSubmit={submitForm}
       >
         <div className="flex flex-col items-start gap-3 md:flex-row">
           {items.map((item) => (
@@ -77,16 +70,8 @@ const PrinterFilterSetting = ({ control }: Props) => {
             />
           ))}
         </div>
-        <IButton
-          type={"submit"}
-          size={"small"}
-          className={"w-full self-center"}
-          color={"primary"}
-          variant={"outlined"}
-        >
-          <PrintTwoToneIcon fontSize={"large"} color={"primary"} />
-        </IButton>
-      </form>
+        <PrintComponent showLabel className="w-full self-center" />
+      </div>
     </section>
   );
 };

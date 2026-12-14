@@ -23,7 +23,11 @@
     "success": "با موفقیت اضافه شد.",
     "updateValue": "ویرایش {{value}} با موفق انجام شد.",
     "successValue": "{{value}} جدید با موفقیت اضافه شد.",
-    "show": "نمایش {{value}}"
+    "show": "نمایش {{value}}",
+    "print": "چاپ",
+    "saveOrPrintPdf": "ذخیره یا چاپ PDF",
+    "pdfReady": "فایل PDF برای ذخیره یا چاپ آماده است",
+    "pdfDownloadFailed": "ساخت PDF انجام نشد. لطفا دوباره تلاش کنید."
   },
   "setting": {
     "setting": "تنظیمات",

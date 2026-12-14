@@ -23,7 +23,11 @@
     "success": "added successfully!",
     "updateValue": "{{value}} was updated successfully!",
     "successValue": "new {{value}} added successfully!",
-    "show": "Show {{value}}"
+    "show": "Show {{value}}",
+    "print": "Print",
+    "saveOrPrintPdf": "Save or print PDF",
+    "pdfReady": "PDF is ready to save or print",
+    "pdfDownloadFailed": "Could not create the PDF. Please try again."
   },
   "setting": {
     "setting": "Setting",

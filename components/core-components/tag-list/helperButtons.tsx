@@ -17,10 +17,11 @@ const HelperButtons = ({
   clearAllTags,
   handleAddMore,
   disableDelete = false,
+  disablePrint = false,
 }: Props) => {
   return (
     <div className={"mt-4 flex flex-row justify-between gap-1 print:hidden"}>
-      <PrintComponent disablePrint={disableDelete} />
+      <PrintComponent disablePrint={disablePrint} />
       <CreateTagButton handleAddMore={handleAddMore} />
       <IButton
         size="small"
