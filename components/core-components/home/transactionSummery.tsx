@@ -60,7 +60,7 @@ const TransactionSummery = () => {
           alt="icon"
           width={100}
           height={100}
-          priority
+          preload
           unoptimized
         />
         <h2 className={"text-brown grow text-xl"}>

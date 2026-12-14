@@ -11,7 +11,7 @@ const NotFound = () => {
       <div className={"flex flex-col items-center justify-between"}>
         <h4 className={"text-brown_secondary text-[130px]"}>404</h4>
         <Image
-          priority
+          preload
           unoptimized
           src="/404.png"
           alt="404"

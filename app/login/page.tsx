@@ -22,7 +22,7 @@ export default function LoginPage() {
 
     onSuccess: () => {
       toast.success(i18next.t("login.welcome"));
-      // Hard navigation after cookie is set so middleware allows home
+      // Hard navigation after cookie is set so the proxy allows home
       window.location.href = "/";
     },
 
@@ -43,7 +43,7 @@ export default function LoginPage() {
       <div className={"flex w-full flex-col items-center justify-center gap-2"}>
         <Image
           unoptimized
-          priority
+          preload
           src="/favicon.svg"
           alt="icon"
           width={120}

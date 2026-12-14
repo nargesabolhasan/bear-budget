@@ -40,7 +40,7 @@ const EmptyList = ({
         alt="icon"
         width={150}
         height={150}
-        priority
+        preload
         unoptimized
       />
     </section>
