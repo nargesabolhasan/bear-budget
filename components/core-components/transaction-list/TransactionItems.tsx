@@ -43,7 +43,7 @@ const TransactionItems = ({
         <li
           key={`${transaction.id}-list-item`}
           className={twMerge(
-            "bg-neutral_light flex w-full flex-col rounded-xl",
+            "bg-neutral_light flex w-full flex-col rounded-xl print:border print:bg-transparent!",
             showDivider && "border-placeholder border border-t-0 border-dashed",
           )}
         >
