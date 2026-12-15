@@ -4,8 +4,12 @@ import TagIcon from "../create-tag/tagIcon";
 
 const TransactionTypeIndicator = ({ tag }: { tag: TagType }) => {
   return (
-    <div className={"flex w-[45] flex-col items-center justify-center gap-2"}>
-      <TagIcon tag={tag} />
+    <div
+      className={
+        "flex w-[45] flex-col items-center justify-center gap-2 print:w-[30]"
+      }
+    >
+      <TagIcon tag={tag} iconClassName="print:size-10" />
       <span
         className={"text-olive text-center text-xs"}
         style={{
