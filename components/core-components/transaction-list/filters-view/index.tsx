@@ -100,7 +100,7 @@ const FilterView = ({ transactions, transactionType, tags }: Props) => {
           >
             <TransactionItems
               tags={tags}
-              transactionList={transactions.transactions}
+              transactionList={transactions?.transactions}
               showPrimaryBG={false}
               showTransactionHeader={false}
               showTagIcon
