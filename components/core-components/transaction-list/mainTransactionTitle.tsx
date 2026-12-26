@@ -51,16 +51,22 @@ const MainTransactionTitle = ({
               />
             )}
             {showTagTitle && (
-              <span className={"text-lg"}>
+              <span className={"text-lg print:text-sm print:font-semibold"}>
                 {isSystemtransaction
                   ? i18n.t(`transactions.system.previousMonth`)
                   : tag?.name || i18n.t("transactionList.uncategorized")}
               </span>
             )}
           </span>
-          <time className={"text-placeholder text-xs"}>{formatDate(date)}</time>
+          <time className={"text-placeholder text-xs print:text-[10px]"}>
+            {formatDate(date)}
+          </time>
         </div>
-        <span className={"flex flex-row items-center"}>
+        <span
+          className={
+            "flex flex-row items-center print:whitespace-nowrap print:tabular-nums"
+          }
+        >
           <h4>
             <AttachMoneyIcon />
           </h4>
@@ -72,7 +78,9 @@ const MainTransactionTitle = ({
               </h4>
             }
           >
-            <h4>{convertToCurrency(amount)}</h4>
+            <h4 className={"print:text-sm print:font-semibold"}>
+              {convertToCurrency(amount)}
+            </h4>
           </Render>
         </span>
       </div>

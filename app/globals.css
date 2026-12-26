@@ -2,10 +2,6 @@
 @import "./variables.css";
 @import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 @font-face {
   font-family: "playpenSansArabic";
   src: url("/fonts/PlaypenSansArabic/PlaypenSansArabic-Regular.ttf")
@@ -124,11 +120,31 @@ html[dir="ltr"] {
     margin: 12mm;
   }
 
+  /* Always use ink-friendly light colors, even when the app is in dark mode */
+  :root,
+  .dark {
+    --color-dark: #050505;
+    --color-dark_surface: #050505;
+    --color-surface: #ffffff;
+    --color-neutral: #fafafa;
+    --color-placeholder: #616161;
+    --color-placeholder_light: #d9d9d9;
+    --color-placeholder_light2: #827979;
+    --color-olive: #808000;
+    --color-brown_secondary: #6d4c41;
+  }
+
+  html {
+    font-size: 10.5pt;
+  }
+
   html,
   body {
     height: auto !important;
     min-height: 0 !important;
     overflow: visible !important;
+    background: #ffffff !important;
+    color: var(--color-dark) !important;
   }
 
   body {
@@ -143,19 +159,24 @@ html[dir="ltr"] {
     padding: 0 !important;
   }
 
-  /* Proper block wrapper to prevent slicing */
-  .list-item-block {
-    display: block;
-
-    /* Standard print break control */
+  /* Headings/section labels should never be stranded at the bottom of a page */
+  .print-section-title,
+  .print-transaction-list,
+  .print-transaction-list > li,
+  .list-item-block,
+  .print-transaction-list .list-item-block > * {
     break-inside: avoid;
     page-break-inside: avoid;
-    break-after: auto;
-
-    /* Safari + WebKit print hacks */
     -webkit-region-break-inside: avoid;
     -webkit-column-break-inside: avoid;
     -webkit-page-break-inside: avoid;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .print-section-title {
+    break-after: avoid;
+    page-break-after: avoid;
   }
 
   /* Clean list */
@@ -168,8 +189,49 @@ html[dir="ltr"] {
     list-style: none;
     margin-bottom: 12px;
     display: block;
-
-    /* helps Safari treat <li> as atomic block */
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-region-break-inside: avoid;
     -webkit-column-break-inside: avoid;
+    -webkit-page-break-inside: avoid;
+  }
+
+  /* Keep each transaction list and each item whole on a single page.
+     Block layout avoids WebKit/Safari splitting flex items across pages. */
+  .print-transaction-list,
+  .print-transaction-list > li,
+  .list-item-block,
+  .print-transaction-list .list-item-block > * {
+    display: block;
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .print-transaction-list {
+    margin: 0;
+  }
+
+  .print-transaction-list > li {
+    margin-bottom: 8px;
+    padding: 7px 10px;
+    overflow: visible;
+    border: 1px solid var(--color-placeholder_light2);
+    border-radius: 6px;
+  }
+
+  /* Prevent overflow containers from clipping/fragmenting in print */
+  .print-transaction-list > li * {
+    overflow: visible;
+  }
+
+  /* Print mode: border only, no backgrounds or shadows inside items */
+  :has(> .print-transaction-list),
+  .list-item-block:has(.print-transaction-list),
+  .print-transaction-list,
+  .print-transaction-list > li,
+  .print-transaction-list > li * {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
   }
 }

@@ -6,12 +6,18 @@ const TransactionTypeIndicator = ({ tag }: { tag: TagType }) => {
   return (
     <div
       className={
-        "flex w-[45] flex-col items-center justify-center gap-2 print:w-[30]"
+        "flex w-[45px] flex-col items-center justify-center gap-2 print:w-[38px] print:gap-1"
       }
     >
-      <TagIcon tag={tag} iconClassName="print:size-10" />
+      <TagIcon
+        tag={tag}
+        size="size-[45px] print:size-9"
+        iconClassName="print:size-6"
+      />
       <span
-        className={"text-olive text-center text-xs"}
+        className={
+          "text-olive text-center text-xs print:mt-0.5 print:text-[9px] print:leading-tight"
+        }
         style={{
           fontFamily:
             i18next.language === "en-US"

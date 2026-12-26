@@ -92,9 +92,9 @@ const MainTransactionInfo = ({
   return (
     <div
       className={twMerge(
-        "flex grow flex-col items-end overflow-x-auto p-3",
+        "flex grow flex-col items-end overflow-x-auto p-3 print:overflow-visible print:p-2",
         showTransactionIndicator &&
-          "border-placeholder_light2 rounded-br-xl border-b border-dashed",
+          "border-placeholder_light2 rounded-br-xl border-b border-dashed print:rounded-none print:border-0",
       )}
     >
       <MainTransactionTitle
@@ -115,7 +115,7 @@ const MainTransactionInfo = ({
       <p
         dir="auto"
         style={{ unicodeBidi: "plaintext" }}
-        className="text-placeholder overflow-wrap mt-2 w-full text-start text-pretty wrap-break-word break-all whitespace-normal"
+        className="text-placeholder overflow-wrap mt-2 w-full text-start text-pretty wrap-break-word break-all whitespace-normal print:mt-1 print:text-[11px] print:leading-snug print:break-words"
       >
         {transaction.systemKey
           ? i18n.t(`transactions.system.${transaction.systemKey}`)
@@ -139,9 +139,15 @@ const MainTransactionInfo = ({
         )}
         {showSettledDescription && (
           <div
-            className={"border-primary rounded-lg border-4 border-double p-1"}
+            className={
+              "border-primary rounded-lg border-4 border-double p-1 print:rounded-sm print:border-2 print:p-0.5"
+            }
           >
-            <p className={"text-olive text-sm"}>
+            <p
+              className={
+                "text-olive text-sm print:text-[10px] print:leading-tight"
+              }
+            >
               <BeenhereIcon
                 className={"text-primary mr-1"}
                 fontSize={"small"}

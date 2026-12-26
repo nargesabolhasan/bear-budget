@@ -36,7 +36,7 @@ const PrintInfo = ({ selectedDate }: PrintInfoProps) => {
     <div
       data-pdf-content
       className={
-        "transaction mx-auto my-3 flex flex-col items-center justify-center gap-2 transition-opacity delay-100 duration-200 md:w-2/3"
+        "transaction mx-auto my-3 flex flex-col items-center justify-center gap-2 transition-opacity delay-100 duration-200 md:w-2/3 print:my-0 print:w-full print:max-w-none print:gap-3"
       }
     >
       <nav
@@ -48,7 +48,11 @@ const PrintInfo = ({ selectedDate }: PrintInfoProps) => {
         <Link href={settingRoute.href} className={"text-start"}>
           <ArrowBackIcon className="print:hidden" />
         </Link>
-        <span className={"col-span-4 text-center"}>
+        <span
+          className={
+            "print:border-dark col-span-4 text-center print:col-span-6 print:mb-3 print:border-b print:pb-2 print:text-xl print:font-bold"
+          }
+        >
           {t("setting.printDemo")}: {calenderMonthList[selectedDate.month - 1]}{" "}
           {selectedDate.year}
         </span>
@@ -64,13 +68,17 @@ const PrintInfo = ({ selectedDate }: PrintInfoProps) => {
       )}
       {watch(EnumPrinterInputs.BUDGET) && (
         <>
-          {t("global.budgets")}:
+          <h2 className="print-section-title print:border-placeholder_light2 w-full text-lg font-semibold print:mt-3 print:mb-2 print:border-b print:pb-1 print:text-base">
+            {t("global.budgets")}:
+          </h2>
           <BudgetInfoList selectedDate={selectedDate} />
         </>
       )}
       {watch(EnumPrinterInputs.TRANSACTION) && (
         <>
-          {t("global.transactions")}:
+          <h2 className="print-section-title print:border-placeholder_light2 w-full text-lg font-semibold print:mt-3 print:mb-2 print:border-b print:pb-1 print:text-base">
+            {t("global.transactions")}:
+          </h2>
           <TransactionItems
             tags={tags}
             transactionList={getTransactions(
