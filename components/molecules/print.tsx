@@ -83,7 +83,9 @@ const PrintComponent = ({
       ) : (
         <PrintTwoToneIcon color="primary" />
       )}
-      {(showLabel || isPdfMode) && <span>{label}</span>}
+      {(showLabel || isPdfMode) && (
+        <span className="text-dark_surface">{label}</span>
+      )}
     </IButton>
   );
 };

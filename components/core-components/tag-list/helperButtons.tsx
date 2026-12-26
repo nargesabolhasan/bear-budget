@@ -1,10 +1,9 @@
 "use client";
-import React from "react";
 import IButton from "@/components/atoms/button";
-import PrintComponent from "@/components/molecules/print";
 import CreateTagButton from "@/components/core-components/tag-list/CreateTagButton";
-import { Trash } from "iconsax-react";
+import PrintComponent from "@/components/molecules/print";
 import i18next from "i18next";
+import { Trash } from "iconsax-react";
 
 type Props = {
   clearAllTags: () => void;
