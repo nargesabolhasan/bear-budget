@@ -1,9 +1,8 @@
 "use client";
 
-import React from "react";
-import { twMerge } from "tailwind-merge";
-import { TagType } from "@/types/global";
 import TagDemo from "@/components/core-components/create-tag/tagDemo";
+import { TagType } from "@/types/global";
+import { twMerge } from "tailwind-merge";
 
 export type tagPickerType = {
   tagList: TagType[];

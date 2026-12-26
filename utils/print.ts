@@ -35,11 +35,23 @@ export const createCurrentPagePdf = async () => {
 
       const styles = clonedDocument.createElement("style");
       styles.textContent = `
+            html.pdf-export-html {
+              --color-dark: #050505;
+              --color-dark_surface: #050505;
+              --color-surface: #ffffff;
+              --color-placeholder: #616161;
+              --color-placeholder_light: #d9d9d9;
+              --color-placeholder_light2: #827979;
+              --color-olive: #808000;
+              --color-brown_secondary: #6d4c41;
+            }
             html.pdf-export-html,
             body.pdf-export-body {
               height: auto !important;
               min-height: 0 !important;
               overflow: visible !important;
+              background: #ffffff !important;
+              color: var(--color-dark) !important;
             }
             body.pdf-export-body {
               display: block !important;
@@ -58,13 +70,25 @@ export const createCurrentPagePdf = async () => {
             .pdf-export-content [class~="hidden"][class*="print:block"] {
               display: block !important;
             }
-            .pdf-export-content .list-item-block {
-              break-inside: avoid;
-              page-break-inside: avoid;
-            }
             .pdf-export-content .print-list {
               margin: 0;
               padding: 0;
+            }
+            .pdf-export-content * {
+              background-color: transparent !important;
+              background-image: none !important;
+              box-shadow: none !important;
+            }
+            .pdf-export-content .print-transaction-list,
+            .pdf-export-content .print-transaction-list > li,
+            .pdf-export-content .list-item-block {
+              break-inside: avoid;
+              page-break-inside: avoid;
+              -webkit-column-break-inside: avoid;
+            }
+            .pdf-export-content .print-transaction-list > li {
+              border: 1px solid var(--color-placeholder_light2);
+              border-radius: 6px;
             }
           `;
       clonedDocument.head.appendChild(styles);

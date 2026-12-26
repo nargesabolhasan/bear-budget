@@ -34,17 +34,17 @@ const TransactionItems = ({
   return (
     <ul
       className={twMerge(
-        "print-list flex w-full flex-col items-center justify-center gap-4 rounded-xl print:gap-1!",
-        showPrimaryBG &&
-          "border-placeholder_light2 border border-dashed p-2 print:p-3!",
+        "print-list print-transaction-list flex w-full flex-col items-center justify-center gap-4 rounded-xl print:gap-2 print:border-0 print:p-0",
+        showPrimaryBG && "border-placeholder_light2 border border-dashed p-2",
       )}
     >
       {transactionList.map((transaction) => (
         <li
           key={`${transaction.id}-list-item`}
           className={twMerge(
-            "bg-neutral_light flex w-full flex-col rounded-xl print:border print:bg-transparent!",
-            showDivider && "border-placeholder border border-t-0 border-dashed",
+            "bg-neutral_light print:border-placeholder_light2 flex w-full flex-col rounded-xl print:border print:bg-transparent!",
+            showDivider &&
+              "border-placeholder border border-t-0 border-dashed print:border-solid",
           )}
         >
           <div className={"list-item-block force-block text-placeholder"}>

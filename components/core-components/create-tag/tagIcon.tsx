@@ -24,7 +24,7 @@ const TagIcon = ({
   return (
     <div
       className={twMerge(
-        "shadow-dark top-1 flex flex-col items-center justify-center rounded-full p-3 shadow-xs print:top-0! print:left-0!",
+        "shadow-dark top-1 flex flex-col items-center justify-center rounded-full p-3 shadow-xs print:top-0! print:left-0! print:p-1",
         (showIconColor && tag?.color?.color) || "",
         size,
       )}
